@@ -6,6 +6,8 @@ import lombok.Setter;
 @Getter
 @Setter
 public class SignUpResponseDto {
-    private RequestStatus status;
+    private RequestStatus requestStatus;
     private String message;
+
+
 }

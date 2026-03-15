@@ -12,7 +12,7 @@ import java.util.Date;
 @Getter
 @Setter
 public class Session extends BaseModel{
-    private String tokem;
+    private String token;
     private Date expiresAt;
     @ManyToOne
     private User user;

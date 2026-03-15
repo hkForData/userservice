@@ -6,15 +6,12 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToMany;
 import lombok.Getter;
 import lombok.Setter;
-import tools.jackson.databind.annotation.JsonDeserialize;
-
 import java.util.HashSet;
 import java.util.Set;
 @Entity
 @Getter
 @Setter
-@JsonDeserialize(as = User.class)
-public class User {
+public class User extends BaseModel {
     private String name;
     private String email;
     private String password;
