@@ -5,8 +5,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 @Configuration
 public class MyBeans {
-    @Bean
-    public BCryptPasswordEncoder getBCryptPasswordEncoder() {
+    @Bean(name = {"passwordEncoder", "bCryptPasswordEncoder"})
+    public BCryptPasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 }

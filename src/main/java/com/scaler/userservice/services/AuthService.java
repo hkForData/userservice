@@ -25,7 +25,7 @@ public class AuthService {
     private SessionRepositories sessionRepositories;
     private BCryptPasswordEncoder passwordEncoder;
     //private SecretKey secretKey = Jwts.SIG.HS256.key().build();
-    private SecretKey secretKey = Keys.hmacShaKeyFor("mysecretkeymysecretkeymysecretkeymysecretkey".getBytes(StandardCharsets.UTF_8));
+    private SecretKey secretKey = Keys.hmacShaKeyFor("mysecretkeymysecretkeyqmysecretkeymysecretkey".getBytes(StandardCharsets.UTF_8));
     public AuthService(UserRepositories userRepositories, BCryptPasswordEncoder passwordEncoder, SessionRepositories sessionRepositories) {
         this.userRepositories = userRepositories;
         this.passwordEncoder = passwordEncoder;
