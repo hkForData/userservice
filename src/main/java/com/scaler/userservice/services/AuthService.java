@@ -1,5 +1,9 @@
 package com.scaler.userservice.services;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.scaler.userservice.clients.KafkaProducerClient;
+import com.scaler.userservice.dtos.EmailDto;
 import com.scaler.userservice.exceptions.UserAlreadyExistException;
 import com.scaler.userservice.exceptions.UserNotFoundException;
 import com.scaler.userservice.exceptions.WrongPasswordException;
@@ -25,11 +29,13 @@ public class AuthService {
     private SessionRepositories sessionRepositories;
     private BCryptPasswordEncoder passwordEncoder;
     //private SecretKey secretKey = Jwts.SIG.HS256.key().build();
+    private KafkaProducerClient kafkaProducerClient;
     private SecretKey secretKey = Keys.hmacShaKeyFor("mysecretkeymysecretkeyqmysecretkeymysecretkey".getBytes(StandardCharsets.UTF_8));
-    public AuthService(UserRepositories userRepositories, BCryptPasswordEncoder passwordEncoder, SessionRepositories sessionRepositories) {
+    public AuthService(UserRepositories userRepositories, BCryptPasswordEncoder passwordEncoder, SessionRepositories sessionRepositories, KafkaProducerClient kafkaProducerClient) {
         this.userRepositories = userRepositories;
         this.passwordEncoder = passwordEncoder;
         this.sessionRepositories = sessionRepositories;
+        this.kafkaProducerClient = kafkaProducerClient;
     }
     public Boolean signUp(String email, String password) throws UserAlreadyExistException {
         if(userRepositories.findByEmail(email).isPresent()){
@@ -39,6 +45,19 @@ public class AuthService {
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(password));
         userRepositories.save(user);
+        try {
+                EmailDto emailDto = new EmailDto();
+                emailDto.setTo(email);
+                emailDto.setSubject("Welcome to our service");
+                emailDto.setBody("Thank you for signing up to our service");
+                emailDto.setFrom("abc@gmail.com");
+                // create ObjectMapper instance to serialize emailDto
+                ObjectMapper mapper = new ObjectMapper();
+                kafkaProducerClient.sendMessage("user-signedIn", mapper.writeValueAsString(emailDto));
+        }
+        catch (JsonProcessingException e){
+            System.out.println("Error sending email to kafka topic: " + e.getMessage());
+        }
         return true;
     }
     public String login(String email, String password) throws UserNotFoundException {

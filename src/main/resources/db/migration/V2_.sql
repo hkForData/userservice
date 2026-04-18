@@ -62,3 +62,4 @@ CREATE TABLE client
     token_settings                TEXT         NULL,
     CONSTRAINT pk_client PRIMARY KEY (id)
 );
+
